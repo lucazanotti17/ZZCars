@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZZ Cars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1B2E5E;
+  --navy-mid: #2A3F7A;
+  --navy-pale: #EEF1F8;
+  --white: #FFFFFF;
+  --off: #F7F8FC;
+  --text: #1B2E5E;
+  --muted: #7A89A8;
+  --border: #D8DFF0;
+  --ease: 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+  font-weight: 300;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem 5rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--ease), padding var(--ease);
+}
+nav.scrolled { border-bottom-color: var(--border); padding: 1rem 5rem; }
+.nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.nav-logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500; font-size: 1.1rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--navy);
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.82rem; font-weight: 400; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  color: var(--muted); transition: color var(--ease);
+}
+.nav-links a:hover { color: var(--navy); }
+.nav-cta {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  color: var(--navy); border: 1px solid var(--navy);
+  padding: 0.55rem 1.4rem;
+  transition: background var(--ease), color var(--ease);
+}
+.nav-cta:hover { background: var(--navy); color: var(--white); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 9rem 5rem 5rem;
+  gap: 4rem;
+}
+.hero-left {}
+.hero-eyebrow {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--muted);
+}
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 400; line-height: 1.1;
+  color: var(--navy); letter-spacing: -0.02em;
+}
+h1 em { font-style: italic; color: var(--muted); }
+.hero-desc {
+  margin-top: 2rem;
+  font-size: 1rem; line-height: 1.8; color: var(--muted);
+  max-width: 400px; font-weight: 300;
+}
+.hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; align-items: center; flex-wrap: wrap; }
+.btn-fill {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  background: var(--navy); color: var(--white);
+  padding: 0.85rem 2rem;
+  transition: background var(--ease), transform var(--ease);
+  display: inline-block;
+}
+.btn-fill:hover { background: var(--navy-mid); transform: translateY(-1px); }
+.btn-ghost {
+  font-size: 0.8rem; font-weight: 400; letter-spacing: 0.06em;
+  text-decoration: none; color: var(--muted);
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color var(--ease);
+}
+.btn-ghost:hover { color: var(--navy); }
+.btn-ghost::after { content: '→'; }
+
+.hero-right {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 2.5rem;
+}
+.hero-logo-large svg { width: 100%; max-width: 320px; height: auto; }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 0; border: 1px solid var(--border); width: 100%; max-width: 320px;
+}
+.hero-stat {
+  padding: 1.2rem; border-right: 1px solid var(--border); text-align: center;
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem; color: var(--navy); line-height: 1;
+}
+.hero-stat-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 0 5rem; }
+
+/* ── SECTION COMMONS ── */
+section { padding: 7rem 5rem; }
+.section-tag {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem;
+}
+.section-tag::before { content:''; display:block; width:24px; height:1px; background:var(--muted); }
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem,3.5vw,3rem); font-weight: 400;
+  color: var(--navy); letter-spacing: -0.02em; line-height: 1.1;
+}
+h2 em { font-style: italic; color: var(--muted); }
+.section-sub { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-top: 0.8rem; max-width: 440px; }
+
+/* ── SERVICIOS ── */
+#servicios { background: var(--off); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: var(--border); }
+.service-card {
+  background: var(--white); padding: 2.5rem 2rem;
+  position: relative; overflow: hidden;
+  transition: background var(--ease);
+}
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--navy); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--ease);
+}
+.service-card:hover { background: var(--navy-pale); }
+.service-card:hover::after { transform: scaleX(1); }
+.svc-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.85rem; color: var(--border); margin-bottom: 2rem;
+}
+.svc-icon { width: 32px; height: 32px; margin-bottom: 1.2rem; color: var(--navy); }
+.service-card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem; font-weight: 500; color: var(--navy);
+  margin-bottom: 0.6rem; letter-spacing: 0.01em;
+}
+.service-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+/* ── NOSOTROS ── */
+#nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.nos-features { margin-top: 2.5rem; }
+.nos-feature {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 20px 1fr; gap: 1rem; align-items: start;
+}
+.nos-feature:first-child { border-top: 1px solid var(--border); }
+.nos-dot { width: 5px; height: 5px; background: var(--navy); border-radius: 50%; margin-top: 0.55rem; }
+.nos-feature h4 { font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 0.25rem; }
+.nos-feature p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+.nos-right { padding-top: 4.5rem; }
+.nos-card {
+  border: 1px solid var(--border); padding: 2.5rem;
+  background: var(--off); margin-bottom: 1.5rem;
+}
+.nos-card blockquote {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem; line-height: 1.5; font-style: italic;
+  color: var(--navy); margin-bottom: 1.5rem;
+}
+.nos-card-author { font-size: 0.82rem; color: var(--muted); }
+.nos-card-author strong { color: var(--navy); font-weight: 500; display: block; margin-bottom: 0.1rem; }
+
+/* ── CONTACTO ── */
+#contacto { background: var(--navy); color: var(--white); }
+#contacto .section-tag { color: rgba(255,255,255,0.4); }
+#contacto .section-tag::before { background: rgba(255,255,255,0.3); }
+#contacto h2 { color: var(--white); }
+#contacto .section-sub { color: rgba(255,255,255,0.45); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem; }
+.contact-info { display: flex; flex-direction: column; gap: 2rem; }
+.contact-row { display: flex; flex-direction: column; gap: 0.25rem; }
+.contact-row label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.contact-row a, .contact-row span { font-size: 1rem; color: var(--white); text-decoration: none; transition: opacity var(--ease); }
+.contact-row a:hover { opacity: 0.6; }
+.contact-sep { height: 1px; background: rgba(255,255,255,0.1); }
+
+.form { display: flex; flex-direction: column; gap: 0; }
+.f-group { display: flex; flex-direction: column; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 1rem 0; }
+.f-group:first-child { border-top: 1px solid rgba(255,255,255,0.12); }
+.f-group label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.4rem; }
+.f-group input, .f-group select, .f-group textarea {
+  background: transparent; border: none; outline: none;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  color: var(--white); font-weight: 300;
+  -webkit-appearance: none;
+}
+.f-group select option { background: var(--navy); }
+.f-group textarea { resize: none; height: 80px; }
+.f-group input::placeholder, .f-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.f-row .f-group:first-child { border-right: 1px solid rgba(255,255,255,0.12); padding-right: 1rem; margin-right: 1rem; }
+.btn-send {
+  margin-top: 2rem; align-self: flex-start;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; background: var(--white); color: var(--navy);
+  border: none; cursor: pointer; padding: 0.85rem 2rem;
+  transition: opacity var(--ease);
+}
+.btn-send:hover { opacity: 0.85; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem;
+  background: var(--white);
+}
+.f-brand { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); }
+.f-copy { font-size: 0.75rem; color: var(--muted); }
+.f-nav { display: flex; gap: 2rem; }
+.f-nav a { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color var(--ease); }
+.f-nav a:hover { color: var(--navy); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  nav { padding: 1.2rem 1.5rem; }
+  nav.scrolled { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+  .hero-right { align-items: flex-start; }
+  section { padding: 4rem 1.5rem; }
+  .divider { margin: 0 1.5rem; }
+  #nosotros { grid-template-columns: 1fr; gap: 3rem; }
+  .nos-right { padding-top: 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .f-row { grid-template-columns: 1fr; }
+  .f-row .f-group:first-child { border-right: none; padding-right: 0; margin-right: 0; }
+  footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+  .services-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    <!-- Logo ZZ Cars reproducido en SVG, fiel al original -->
+    <svg width="110" height="36" viewBox="0 0 220 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Silueta del auto -->
+      <path d="M28 46 C28 46 38 26 56 23 C68 21 96 20 118 22 C134 24 150 33 158 46 L163 46 C163 46 170 46 170 50 C170 53 168 55 165 55 L150 55 C148 60 143 64 137 64 C131 64 126 60 124 55 L64 55 C62 60 57 64 51 64 C45 64 40 60 38 55 L23 55 C20 55 17 53 17 50 C17 47 20 46 23 46 Z" stroke="#1B2E5E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+      <circle cx="51" cy="59" r="6" stroke="#1B2E5E" stroke-width="3" fill="none"/>
+      <circle cx="137" cy="59" r="6" stroke="#1B2E5E" stroke-width="3" fill="none"/>
+      <!-- Techo/ventana -->
+      <path d="M56 46 C62 28 74 20 94 19 C112 18 126 24 140 34 L140 46" stroke="#1B2E5E" stroke-width="3" stroke-linejoin="round" fill="none"/>
+      <!-- Letras ZZ -->
+      <text x="58" y="42" font-family="DM Sans, sans-serif" font-size="17" font-weight="500" fill="#1B2E5E" letter-spacing="4">ZZ</text>
+      <!-- Texto ZZ CARS debajo -->
+      <text x="17" y="68" font-family="DM Sans, sans-serif" font-size="0" fill="#1B2E5E">ZZ CARS</text>
+    </svg>
+    <span class="nav-logo-text">ZZ Cars</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="nav-cta" href="#contacto">Consultar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Mar del Plata · Buenos Aires</div>
+    <h1>Tu próximo auto,<br><em>nuestro trabajo.</em></h1>
+    <p class="hero-desc">Venta, consignación, seguros, asesoría y búsquedas a pedido. Todo el proceso automotor en un solo lugar, con transparencia y criterio.</p>
+    <div class="hero-actions">
+      <a class="btn-fill" href="#servicios">Ver servicios</a>
+      <a class="btn-ghost" href="#contacto">Hablar con nosotros</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-logo-large">
+      <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Auto grande, fiel al logo original -->
+        <path d="M50 220 C50 220 85 120 145 105 C185 96 270 92 320 98 C365 104 410 135 430 220 L445 220 C445 220 455 220 455 228 C455 233 451 237 445 237 L408 237 C404 252 392 262 378 262 C364 262 352 252 348 237 L128 237 C124 252 112 262 98 262 C84 262 72 252 68 237 L28 237 C22 237 18 233 18 228 C18 223 22 220 28 220 Z" stroke="#1B2E5E" stroke-width="5" stroke-linejoin="round" fill="none"/>
+        <circle cx="98" cy="250" r="22" stroke="#1B2E5E" stroke-width="5" fill="none"/>
+        <circle cx="378" cy="250" r="22" stroke="#1B2E5E" stroke-width="5" fill="none"/>
+        <!-- Techo -->
+        <path d="M145 220 C158 150 188 108 245 102 C300 96 350 118 395 165 L395 220" stroke="#1B2E5E" stroke-width="5" stroke-linejoin="round" fill="none"/>
+        <!-- Ventanillas -->
+        <path d="M160 215 L172 135 L280 128 L295 215" stroke="#1B2E5E" stroke-width="3" opacity="0.3" fill="none"/>
+        <path d="M300 215 L302 135 L390 165 L390 215" stroke="#1B2E5E" stroke-width="3" opacity="0.3" fill="none"/>
+        <!-- ZZ letras grandes -->
+        <text x="168" y="198" font-family="DM Sans, sans-serif" font-size="62" font-weight="500" fill="#1B2E5E" letter-spacing="12">ZZ</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">+150</div>
+        <div class="hero-stat-lbl">operaciones</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-lbl">servicios</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">MdP</div>
+        <div class="hero-stat-lbl">base</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-tag">Lo que hacemos</div>
+      <h2>Servicios</h2>
+    </div>
+    <p class="section-sub">Cubrimos cada etapa del proceso automotor, desde la búsqueda hasta la protección de tu inversión.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- 1 -->
+    <div class="service-card reveal">
+      <div class="svc-num">01</div>
+      <svg class="svc-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 22h3l2-6h14l2 6h3M10 16l1.5-6h9L22 16M11 22a2 2 0 1 0 4 0 2 2 0 0 0-4 0M17 22a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/>
+      </svg>
+      <h3>Venta de autos propios</h3>
+      <p>Stock seleccionado con criterio. Cada unidad revisada, documentada y lista para transferir. Sin sorpresas.</p>
+    </div>
+    <!-- 2 -->
+    <div class="service-card reveal">
+      <div class="svc-num">02</div>
+      <svg class="svc-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="26" height="20" rx="1"/><path d="M3 12h26M10 18h4M10 22h6"/>
+      </svg>
+      <h3>Consignaciones</h3>
+      <p>Vendemos tu auto. Exposición real, seguimiento constante y precio justo para ambas partes.</p>
+    </div>
+    <!-- 3 -->
+    <div class="service-card reveal">
+      <div class="svc-num">03</div>
+      <svg class="svc-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 28s11-5 11-14V7L16 4 5 7v7c0 9 11 14 11 14z"/>
+      </svg>
+      <h3>Producción de seguros</h3>
+      <p>Cotizamos y gestionamos tu seguro con las mejores compañías. Asesoramiento personalizado, sin vueltas.</p>
+    </div>
+    <!-- 4 -->
+    <div class="service-card reveal">
+      <div class="svc-num">04</div>
+      <svg class="svc-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="16" cy="16" r="12"/><path d="M16 11v5l3 3"/>
+      </svg>
+      <h3>Asesoría para tu próximo auto</h3>
+      <p>Analizamos tu perfil, uso y presupuesto para darte la recomendación más eficiente. Sin presión.</p>
+    </div>
+    <!-- 5 -->
+    <div class="service-card reveal">
+      <div class="svc-num">05</div>
+      <svg class="svc-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="14" r="9"/><path d="m27 27-5-5"/>
+      </svg>
+      <h3>Búsquedas a pedido</h3>
+      <p>Decinos qué auto querés y lo encontramos. Rastreamos el mercado por la unidad exacta que necesitás.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="reveal">
+    <div class="section-tag">Por qué elegirnos</div>
+    <h2>Más que<br>una <em>agencia.</em></h2>
+    <p class="section-sub">Trabajamos con vos en cada paso, sin letra chica ni apuro.</p>
+    <div class="nos-features">
+      <div class="nos-feature">
+        <div class="nos-dot"></div>
+        <div>
+          <h4>Transparencia total</h4>
+          <p>Toda la información del vehículo sobre la mesa: historial, kilometraje, estado documentario.</p>
+        </div>
+      </div>
+      <div class="nos-feature">
+        <div class="nos-dot"></div>
+        <div>
+          <h4>Acompañamiento real</h4>
+          <p>No te dejamos solo en la negociación, la transferencia ni el seguro. Estamos en cada etapa.</p>
+        </div>
+      </div>
+      <div class="nos-feature">
+        <div class="nos-dot"></div>
+        <div>
+          <h4>Servicio integral</h4>
+          <p>Desde encontrar el auto hasta asegurarlo. Un solo equipo, un solo punto de contacto.</p>
+        </div>
+      </div>
+      <div class="nos-feature">
+        <div class="nos-dot"></div>
+        <div>
+          <h4>Conocimiento de mercado</h4>
+          <p>Sabemos cuándo un precio está inflado y cuándo una oportunidad es real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nos-right reveal">
+    <div class="nos-card">
+      <blockquote>"Me asesoraron sin presionarme. Encontraron el auto que buscaba en menos de dos semanas y a un precio que no hubiera logrado solo."</blockquote>
+      <div class="nos-card-author">
+        <strong>Martín R.</strong>
+        Cliente — búsqueda a pedido
+      </div>
+    </div>
+    <div class="nos-card">
+      <blockquote>"La consignación fue impecable. Me mantuvieron informado en todo momento y cerraron la venta en tiempo récord."</blockquote>
+      <div class="nos-card-author">
+        <strong>Laura G.</strong>
+        Cliente — consignación
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="reveal">
+    <div class="section-tag">Escribinos</div>
+    <h2>Contacto</h2>
+    <p class="section-sub">Contanos qué necesitás y te respondemos a la brevedad.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-row">
+        <label>WhatsApp / Teléfono</label>
+        <a href="tel:+5492236000000">+54 9 223 600-0000</a>
+      </div>
+      <div class="contact-sep"></div>
+      <div class="contact-row">
+        <label>Email</label>
+        <a href="mailto:info@zzcars.com">info@zzcars.com</a>
+      </div>
+      <div class="contact-sep"></div>
+      <div class="contact-row">
+        <label>Instagram</label>
+        <a href="https://instagram.com/zzcars" target="_blank">@zzcars</a>
+      </div>
+      <div class="contact-sep"></div>
+      <div class="contact-row">
+        <label>Ubicación</label>
+        <span>Mar del Plata, Buenos Aires</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form class="form" onsubmit="submitForm(event)">
+        <div class="f-row">
+          <div class="f-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" required>
+          </div>
+          <div class="f-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+54 9 ...">
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Servicio de interés</label>
+          <select required>
+            <option value="">Seleccioná</option>
+            <option>Venta de autos propios</option>
+            <option>Consignación</option>
+            <option>Seguro automotor</option>
+            <option>Asesoría para mi próximo auto</option>
+            <option>Búsqueda a pedido</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Contanos qué necesitás..."></textarea>
+        </div>
+        <button type="submit" class="btn-send" id="send-btn">Enviar consulta →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-brand">ZZ Cars</span>
+  <span class="f-copy">© 2025 ZZ Cars · Mar del Plata</span>
+  <nav class="f-nav">
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('send-btn');
+    btn.textContent = '✓ Enviado — te contactamos pronto';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'default';
+  }
+</script>
+</body>
+</html>
